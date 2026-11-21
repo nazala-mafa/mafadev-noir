@@ -3,7 +3,7 @@ Theme Name: Mafadev Noir
 Theme URI: https://mafadev.com
 Author: Naz
 Author URI: https://mafadev.com
-Description: Tema blok (child dari Twenty Twenty-Five) untuk mafadev.com: gelap bernuansa noir dengan aksen merah, terang opsional. Menyertakan template Portfolio dan Portal Berita, serta menu mobile berupa sidebar dari kanan. Design system: docs/design.md.
+Description: Dibangun untuk kecepatan. Tema blok (child dari Twenty Twenty-Five) untuk mafadev.com: gelap bernuansa noir dengan aksen merah, terang opsional. Menyertakan template Portfolio dan Portal Berita, serta menu mobile berupa sidebar dari kanan. Design system: docs/design.md.
 Template: twentytwentyfive
 Version: 3.0.0
 Requires at least: 6.5
@@ -344,3 +344,7 @@ header.wp-block-template-part .mafadev-mode-toggle { margin-left: 28px !importan
 	/* beri ruang agar konten paling bawah tidak tertutup tombol */
 	.wp-site-blocks { padding-bottom: 80px; }
 }
+
+/* Mode terang: band & kutipan merah solid terang (tanpa gradasi merah-putih) */
+:root[data-theme="light"] .pt-band,
+:root[data-theme="light"] .ab-quote { background: #E64553; }

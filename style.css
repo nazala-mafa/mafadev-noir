@@ -1,0 +1,346 @@
+/*
+Theme Name: Mafadev Noir
+Theme URI: https://mafadev.com
+Author: Naz
+Author URI: https://mafadev.com
+Description: Tema blok (child dari Twenty Twenty-Five) untuk mafadev.com: gelap bernuansa noir dengan aksen merah, terang opsional. Menyertakan template Portfolio dan Portal Berita, serta menu mobile berupa sidebar dari kanan. Design system: docs/design.md.
+Template: twentytwentyfive
+Version: 3.0.0
+Requires at least: 6.5
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: mafadev-noir
+Tags: block-theme, dark, one-column, custom-colors, portfolio, blog
+
+Mafadev Noir, (C) 2026 Naz (Nazala Maslikhan Mafa), https://mafadev.com
+Mafadev Noir is distributed under the terms of the GNU GPL v2 or later.
+Tema ini adalah child theme dari Twenty Twenty-Five (GPL v2 atau lebih baru,
+(C) tim WordPress); atribusi tema induk tetap dipertahankan.
+*/
+
+/* ---------- Mode terang: override token preset (mode gelap adalah default di theme.json) ---------- */
+:root[data-theme="light"],
+:root[data-theme="light"] body {
+	--wp--preset--color--base: #FFFFFF;
+	--wp--preset--color--contrast: #0A0A0B;
+	--wp--preset--color--primary: #D91A2B;
+	--wp--preset--color--primary-hover: #B91422;
+	--wp--preset--color--primary-deep: #F8D7DA;
+	--wp--preset--color--accent: #C8102E;
+	--wp--preset--color--surface: #F7F5F5;
+	--wp--preset--color--surface-raised: #EFEBEB;
+	--wp--preset--color--border: #EBD9DB;
+	--wp--preset--color--border-neutral: #E4E4E7;
+	--wp--preset--color--muted: #5F5A5C;
+	--wp--preset--color--on-primary: #FFFFFF;
+	--wp--preset--color--success: #15803D;
+	--wp--preset--color--success-tint: #DCFCE7;
+	--wp--preset--color--warning: #B45309;
+	--wp--preset--color--warning-tint: #FEF3C7;
+	--wp--preset--color--error: #B91C1C;
+	--wp--preset--color--error-tint: #FEE2E2;
+	--wp--preset--color--info: #1D4ED8;
+	--wp--preset--color--info-tint: #DBEAFE;
+	--wp--preset--color--accent-1: #D91A2B;
+	--wp--preset--color--accent-2: #C8102E;
+	--wp--preset--color--accent-3: #B91422;
+	--wp--preset--color--accent-4: #5F5A5C;
+	--wp--preset--color--accent-5: #F7F5F5;
+	--wp--preset--color--accent-6: #E4E4E7;
+	--mafadev-glow-a: rgba(217, 26, 43, .14);
+	--mafadev-glow-b: rgba(217, 26, 43, .10);
+	--mafadev-card-glow: none;
+	--mafadev-card-glow-hover: 0 4px 12px rgba(10, 10, 11, .08);
+	--mafadev-header-bg: rgba(255, 255, 255, .8);
+	color-scheme: light;
+}
+
+:root {
+	--mafadev-glow-a: rgba(225, 29, 46, .38);
+	--mafadev-glow-b: rgba(225, 29, 46, .30);
+	--mafadev-card-glow: 0 0 24px rgba(225, 29, 46, .10);
+	--mafadev-card-glow-hover: 0 0 28px rgba(225, 29, 46, .18);
+	--mafadev-header-bg: rgba(14, 14, 16, .72);
+	color-scheme: dark;
+}
+
+/* ---------- Dasar ---------- */
+body {
+	transition: background-color .2s ease-out, color .2s ease-out;
+	-webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent);
+	outline-offset: 2px;
+}
+
+a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* Kata sorotan & eyebrow */
+.text-highlight { color: var(--wp--preset--color--accent); }
+.eyebrow {
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--accent);
+}
+
+/* ---------- Header mengambang ---------- */
+header.wp-block-template-part {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	padding: 16px 16px 0;
+}
+header.wp-block-template-part .wp-block-group.alignwide {
+	background: var(--mafadev-header-bg);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 16px;
+	padding-left: 20px;
+	padding-right: 20px;
+	box-shadow: var(--mafadev-card-glow);
+}
+header.wp-block-template-part .wp-block-site-title a {
+	color: var(--wp--preset--color--contrast);
+	font-weight: 800;
+	letter-spacing: -.02em;
+	text-decoration: none;
+}
+header.wp-block-template-part .wp-block-navigation a {
+	color: var(--wp--preset--color--muted);
+	text-decoration: none;
+}
+header.wp-block-template-part .wp-block-navigation a:hover { color: var(--wp--preset--color--contrast); }
+
+/* Dropdown navigasi */
+header.wp-block-template-part .wp-block-navigation__submenu-container {
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 12px;
+	padding: 8px;
+	min-width: 240px;
+	box-shadow: 0 16px 40px rgba(0, 0, 0, .35);
+}
+header.wp-block-template-part .wp-block-navigation__submenu-container a { padding: 8px 12px; border-radius: 8px; }
+header.wp-block-template-part .wp-block-navigation__submenu-container a:hover { background: var(--wp--preset--color--surface-raised); color: var(--wp--preset--color--contrast); }
+header.wp-block-template-part .wp-block-navigation-item__content { color: var(--wp--preset--color--muted); }
+header.wp-block-template-part .wp-block-navigation-item__content:hover { color: var(--wp--preset--color--contrast); }
+
+/* ---------- Tombol (pil) ---------- */
+.wp-block-button .wp-block-button__link {
+	border-radius: 99px;
+	transition: background-color .15s ease-out, border-color .15s ease-out;
+}
+.wp-block-button.is-style-outline .wp-block-button__link {
+	background: transparent;
+	color: var(--wp--preset--color--contrast);
+	border: 1px solid var(--wp--preset--color--border-neutral);
+}
+.wp-block-button.is-style-outline .wp-block-button__link:hover {
+	background: var(--wp--preset--color--surface-raised);
+}
+
+/* ---------- Kartu ---------- */
+.wp-block-group.is-style-card {
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 16px;
+	padding: 24px;
+	box-shadow: var(--mafadev-card-glow);
+	transition: box-shadow .2s ease-out, border-color .2s ease-out;
+}
+.wp-block-group.is-style-card:hover { box-shadow: var(--mafadev-card-glow-hover); }
+.wp-block-group.is-style-card p { color: var(--wp--preset--color--muted); font-size: 14px; }
+
+.wp-block-group.is-style-card-featured {
+	background: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--on-primary);
+	border-radius: 16px;
+	padding: 24px;
+}
+.wp-block-group.is-style-card-featured * { color: inherit; }
+
+/* Latar glow hero */
+.wp-block-group.is-style-hero-glow {
+	background:
+		radial-gradient(circle at 20% 25%, var(--mafadev-glow-a), transparent 42%),
+		radial-gradient(circle at 80% 25%, var(--mafadev-glow-b), transparent 40%);
+	text-align: center;
+}
+.wp-block-group.is-style-hero-glow h1 { margin-left: auto; margin-right: auto; max-width: 18ch; }
+
+/* ---------- Alert semantik ---------- */
+[class*="alert-"] {
+	border-left: 4px solid;
+	border-radius: 12px;
+	padding: 12px 16px;
+	color: var(--wp--preset--color--contrast);
+}
+.alert-success { background: var(--wp--preset--color--success-tint); border-color: var(--wp--preset--color--success); }
+.alert-warning { background: var(--wp--preset--color--warning-tint); border-color: var(--wp--preset--color--warning); }
+.alert-error   { background: var(--wp--preset--color--error-tint);   border-color: var(--wp--preset--color--error); }
+.alert-info    { background: var(--wp--preset--color--info-tint);    border-color: var(--wp--preset--color--info); }
+
+/* ---------- Input ---------- */
+input[type="text"], input[type="email"], input[type="url"], input[type="search"],
+input[type="tel"], input[type="password"], textarea, select {
+	background: var(--wp--preset--color--surface-raised);
+	color: var(--wp--preset--color--contrast);
+	border: 1px solid var(--wp--preset--color--border-neutral);
+	border-radius: 12px;
+	padding: 12px 14px;
+	font: inherit;
+}
+input:focus, textarea:focus, select:focus {
+	outline: 2px solid var(--wp--preset--color--primary);
+	outline-offset: 0;
+	border-color: var(--wp--preset--color--primary);
+}
+
+/* ---------- Tombol ganti mode ---------- */
+.mafadev-mode-toggle {
+	width: 44px;
+	height: 44px;
+	border-radius: 99px;
+	border: 1px solid var(--wp--preset--color--border-neutral);
+	background: var(--wp--preset--color--surface-raised);
+	color: var(--wp--preset--color--contrast);
+	font-size: 20px;
+	line-height: 1;
+	cursor: pointer;
+	transition: background-color .15s ease-out;
+}
+.mafadev-mode-toggle:hover { background: var(--wp--preset--color--border-neutral); }
+
+@media (prefers-reduced-motion: reduce) {
+	* { transition: none !important; animation: none !important; }
+}
+
+header.wp-block-template-part .mafadev-mode-toggle { margin-left: 28px !important; flex: none; }
+@media (max-width: 599px) { header.wp-block-template-part .mafadev-mode-toggle { margin-left: 16px !important; } }
+
+/* Section "More posts" di halaman artikel: rapikan baris (terutama di mobile) */
+.single .wp-block-post-template > li > .wp-block-group {
+	padding-top: 20px !important;
+	padding-bottom: 20px !important;
+	gap: 8px 24px;
+	border-radius: 0;
+}
+.single .wp-block-post-template .wp-block-post-title { font-size: 18px; line-height: 1.35; margin: 0; }
+.single .wp-block-post-template .wp-block-post-title a:hover { color: var(--wp--preset--color--primary-hover); }
+.single .wp-block-post-template .wp-block-post-date { font-size: 13px; color: var(--wp--preset--color--muted); white-space: nowrap; }
+.single .wp-block-post-template .wp-block-post-date a { color: inherit; text-decoration: none; }
+@media (max-width: 781px) {
+	.single .wp-block-post-template > li > .wp-block-group {
+		flex-direction: column;
+		flex-wrap: wrap;
+		align-items: flex-start !important;
+		justify-content: flex-start !important;
+		gap: 6px;
+	}
+	.single .wp-block-post-template .wp-block-post-date { text-align: left !important; }
+}
+
+/* =====================================================================
+   MOBILE (<=599px): navbar atas disembunyikan, menu jadi sidebar dari kanan
+   yang tersembunyi secara default, dibuka lewat tombol mengambang kanan bawah.
+   Memakai menu overlay bawaan blok Navigation (a11y, fokus, tombol Esc tetap
+   ditangani WordPress), jadi menu tetap bisa diedit dari Site Editor.
+   ===================================================================== */
+@keyframes mafadev-drawer { from { transform: translateX(100%); } to { transform: none; } }
+
+@media (max-width: 599px) {
+	/* sembunyikan bar atas: kotak header, judul situs; tinggi menjadi nol */
+	header.wp-block-template-part { position: static; padding: 0; }
+	header.wp-block-template-part .wp-block-site-title { display: none; }
+	header.wp-block-template-part .wp-block-group.alignwide {
+		padding: 0 !important;
+		min-height: 0;
+		background: none;
+		border: 0;
+		box-shadow: none;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+
+	/* tombol pembuka sidebar: mengambang di kanan bawah */
+	header.wp-block-template-part .wp-block-navigation__responsive-container-open {
+		position: fixed;
+		right: 16px;
+		bottom: 16px;
+		z-index: 90;
+		width: 56px;
+		height: 56px;
+		padding: 0;
+		border: 0;
+		border-radius: 99px;
+		align-items: center;
+		justify-content: center;
+		background: var(--wp--preset--color--primary);
+		color: var(--wp--preset--color--on-primary);
+		box-shadow: 0 8px 24px rgba(0, 0, 0, .45), var(--mafadev-card-glow);
+		cursor: pointer;
+	}
+	header.wp-block-template-part .wp-block-navigation__responsive-container-open:hover { background: var(--wp--preset--color--primary-hover); }
+	header.wp-block-template-part .wp-block-navigation__responsive-container-open svg { width: 26px; height: 26px; fill: currentColor; }
+
+	/* tombol ganti mode: di atas tombol menu */
+	header.wp-block-template-part .mafadev-mode-toggle {
+		position: fixed;
+		right: 24px;
+		bottom: 84px;
+		z-index: 90;
+		width: 40px;
+		height: 40px;
+		margin: 0 !important;
+		box-shadow: 0 4px 14px rgba(0, 0, 0, .4);
+	}
+
+	/* sidebar dari kanan */
+	header.wp-block-template-part .wp-block-navigation__responsive-container.is-menu-open {
+		left: auto;
+		right: 0;
+		width: min(84vw, 340px);
+		padding: 0;
+		background: var(--wp--preset--color--surface) !important;
+		color: var(--wp--preset--color--contrast) !important;
+		border-left: 1px solid var(--wp--preset--color--border);
+		box-shadow: -24px 0 60px rgba(0, 0, 0, .5);
+		animation: mafadev-drawer .25s ease-out;
+	}
+	header.wp-block-template-part .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-dialog { padding: 20px; }
+	header.wp-block-template-part .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		width: 100%;
+	}
+	header.wp-block-template-part .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item { width: 100%; }
+	header.wp-block-template-part .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+		display: block;
+		width: 100%;
+		padding: 16px 4px;
+		font-size: 20px;
+		font-weight: 600;
+		color: var(--wp--preset--color--contrast);
+		border-bottom: 1px solid var(--wp--preset--color--border-neutral);
+	}
+	header.wp-block-template-part .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content:hover { color: var(--wp--preset--color--accent); }
+
+	/* latar gelap di belakang sidebar */
+	html.has-modal-open::after {
+		content: "";
+		position: fixed;
+		inset: 0;
+		z-index: 99999;
+		background: rgba(0, 0, 0, .55);
+	}
+
+	/* beri ruang agar konten paling bawah tidak tertutup tombol */
+	.wp-site-blocks { padding-bottom: 80px; }
+}

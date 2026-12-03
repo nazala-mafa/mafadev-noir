@@ -32,7 +32,7 @@ Template berikut berupa *page template*. Pilih lewat dropdown **Template** di ed
 | Portfolio (About Me) | Halaman portofolio / landing page |
 | Portal Berita | Halaman portal berita |
 
-Header, footer, dan template dapat diubah dari **Appearance > Editor**. Perubahan itu tersimpan di database dan menimpa file tema. Bagian portal berita diubah lewat file.
+Header, footer, dan template dapat diubah dari **Appearance > Editor**. Perubahan itu tersimpan di database dan menimpa file tema. Section portal berita adalah blok dinamis (kategori Theme, awalan "Portal:"); susunannya diatur di halaman, tampilannya di `inc/portal-blocks/`. Untuk halaman baru, sisipkan pola **Portal Berita: Halaman Lengkap**.
 
 ## Portal Berita: pengaturan tag
 
@@ -58,6 +58,7 @@ mafadev-noir/
 ├── theme.json             # palet, tipografi, gaya blok, page template
 ├── functions.php          # enqueue, gaya blok, mode terang/gelap
 ├── inc/portal.php         # konfigurasi dan data portal berita
+├── inc/portal-blocks*     # blok dinamis portal (render PHP)
 ├── parts/header.html      # navbar
 ├── templates/             # portfolio.html, portal-berita.html
 ├── patterns/              # about-*.php, portal-berita.php

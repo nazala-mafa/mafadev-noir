@@ -1,5 +1,8 @@
 /* Portal berita /berita/ (docs/design.md: gelap + merah). */
-.pt { --gap: 16px; padding-bottom: 48px; }
+.pt { --gap: 16px; }
+.pt-main { padding-bottom: 48px; }
+/* netralkan jarak antar blok bawaan WordPress */
+.pt-main :where(*), .pt :where(*) { margin-block: 0; }
 .pt-wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
 @media (min-width: 768px) { .pt-wrap { padding: 0 24px; } }
 .pt h1, .pt h2, .pt h3, .pt p { margin: 0; }
@@ -49,12 +52,12 @@
 .pt-tile small { color: var(--wp--preset--color--muted); }
 
 /* 4. Banner */
-.pt-banner { margin: 32px 0; padding: 32px; border-radius: 16px; background: radial-gradient(circle at 85% 20%, var(--mafadev-glow-a), transparent 55%), var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--border); }
+.pt .pt-banner { margin: 32px 0; padding: 32px; border-radius: 16px; background: radial-gradient(circle at 85% 20%, var(--mafadev-glow-a), transparent 55%), var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--border); }
 .pt-banner > div { display: flex; flex-direction: column; gap: 12px; max-width: 52ch; }
 .pt-banner h2 { font-size: clamp(22px, 3vw, 30px); letter-spacing: -.02em; }
 .pt-banner p { color: var(--wp--preset--color--muted); }
-.pt-banner .pt-btn-primary { background: var(--wp--preset--color--primary); color: var(--wp--preset--color--on-primary); margin-top: 8px; }
-.pt-banner .pt-btn-primary:hover { background: var(--wp--preset--color--primary-hover); }
+.pt-banner .wp-block-buttons { margin-top: 8px; }
+.pt-banner .wp-block-button__link { padding: 12px 24px; font-weight: 600; font-size: 15px; }
 
 /* 5. Berita terbaru */
 .pt-section { padding: 16px 0 32px; }
@@ -109,3 +112,7 @@
 .pt-reveal { opacity: 0; transform: translateY(20px); transition: opacity .55s ease-out, transform .55s ease-out; transition-delay: var(--d, 0s); }
 .pt-reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .pt-reveal, .pt-reveal.in { opacity: 1 !important; transform: none !important; transition: none !important; } }
+
+/* banner (blok Group) selebar section lain; disembunyikan bila topik kosong */
+.wp-block-group.pt.pt-wrap { box-sizing: content-box; }
+.pt-main:has(.pt-empty) .pt-banner { display: none; }

@@ -10,6 +10,7 @@
 
 // Portal berita (page template "Portal Berita") dan helper page template.
 require_once get_stylesheet_directory() . '/inc/portal.php';
+require_once get_stylesheet_directory() . '/inc/portal-blocks.php';
 
 const MAFADEV_FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap';
 
@@ -44,7 +45,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
 add_action( 'after_setup_theme', function () {
 	// about.css hanya menyasar class .ab-*, aman dimuat di editor.
-	add_editor_style( array( MAFADEV_FONTS, 'style.css', 'assets/about.css' ) );
+	add_editor_style( array( MAFADEV_FONTS, 'style.css', 'assets/about.css', 'assets/portal.css' ) );
 } );
 
 // Terapkan mode tersimpan sebelum render (tanpa pilihan = gelap).
@@ -54,6 +55,7 @@ add_action( 'wp_head', function () {
 
 add_action( 'init', function () {
 	register_block_pattern_category( 'mafadev-portfolio', array( 'label' => 'Mafadev Portfolio' ) );
+	register_block_pattern_category( 'mafadev-portal', array( 'label' => 'Mafadev Portal' ) );
 	register_block_style( 'core/group', array( 'name' => 'card', 'label' => 'Kartu' ) );
 	register_block_style( 'core/group', array( 'name' => 'card-featured', 'label' => 'Kartu Sorotan (merah)' ) );
 	register_block_style( 'core/group', array( 'name' => 'hero-glow', 'label' => 'Hero Glow' ) );

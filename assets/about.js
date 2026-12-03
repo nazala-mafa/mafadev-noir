@@ -9,13 +9,13 @@
 	var groups = [
 		['.ab-topbar, .ab-watermark, .ab-photo', 0.08],
 		['.ab-intro > *', 0.1],
-		['.ab-stats li', 0.12],
+		['.ab-stat', 0.12],
 		['.ab-head > *', 0.1],
 		['.ab-project', 0.08],
-		['.ab-article', 0.08],
+		['.ab-articles > li', 0.08],
 		['.ab-col', 0.12],
-		['.ab-exp li', 0.07],
-		['.ab-contact > div > *', 0.08],
+		['.ab-exp-item', 0.07],
+		['.ab-contact-intro > *', 0.08],
 		['.ab-rows li', 0.08]
 	];
 
@@ -32,7 +32,7 @@
 			var i = seen.get(parent) || 0;
 			seen.set(parent, i + 1);
 			// di grid proyek, urutan mengulang per baris (3 kolom) agar jeda tidak terlalu panjang
-			if (el.classList.contains('ab-project') || el.classList.contains('ab-article')) i = i % 3;
+			if (el.classList.contains('ab-project') || el.classList.contains('wp-block-post')) i = i % 3;
 			el.style.setProperty('--d', (i * g[1]).toFixed(2) + 's');
 			el.classList.add('ab-reveal');
 			io.observe(el);

@@ -43,7 +43,8 @@ add_action( 'wp_enqueue_scripts', function () {
 }, 20 );
 
 add_action( 'after_setup_theme', function () {
-	add_editor_style( MAFADEV_FONTS );
+	// about.css hanya menyasar class .ab-*, aman dimuat di editor.
+	add_editor_style( array( MAFADEV_FONTS, 'style.css', 'assets/about.css' ) );
 } );
 
 // Terapkan mode tersimpan sebelum render (tanpa pilihan = gelap).
@@ -52,6 +53,7 @@ add_action( 'wp_head', function () {
 }, 1 );
 
 add_action( 'init', function () {
+	register_block_pattern_category( 'mafadev-portfolio', array( 'label' => 'Mafadev Portfolio' ) );
 	register_block_style( 'core/group', array( 'name' => 'card', 'label' => 'Kartu' ) );
 	register_block_style( 'core/group', array( 'name' => 'card-featured', 'label' => 'Kartu Sorotan (merah)' ) );
 	register_block_style( 'core/group', array( 'name' => 'hero-glow', 'label' => 'Hero Glow' ) );

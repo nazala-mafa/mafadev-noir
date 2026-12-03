@@ -1,140 +1,688 @@
 <?php
 /**
- * Title: About Me (Portfolio)
+ * Title: Portfolio: Halaman Lengkap
  * Slug: mafadev-noir/about-me
- * Inserter: no
+ * Categories: mafadev-portfolio
  */
-
-$projects = array(
-	array( 'POS Bengkel Kendaraan', 'Sistem Point of Sales dengan sistem pemesanan, absensi, dan laporan custom.', 'https://pos-bengkel.mafadev.com', array( 'Laravel', 'Inertia', 'React TS', 'Shadcn', 'MySQL', 'Docker' ) ),
-	array( 'Geopark Jogja (Revamp)', 'Portal informasi Biro Pemprov DIY: showcase bentang alam Daerah Istimewa Yogyakarta.', 'https://geoparkjogja.jogjaprov.go.id', array( 'Laravel', 'NextJS', 'Shadcn', 'MySQL', 'Docker' ) ),
-	array( 'Amanah: HR Internal', 'Aplikasi Human Resource internal perusahaan.', '', array( 'Laravel', 'VueJS', 'Bootstrap', 'Docker' ) ),
-	array( 'TAP: Tonjoo Admin Panel', 'CMS / boilerplate yang menjadi fondasi berbagai proyek di Tonjoo.', '', array( 'Laravel', 'ReactJS', 'Inertia', 'Shadcn', 'Docker' ) ),
-	array( 'Voila by Dompet Dhuafa', 'Sistem manajemen event dan edukasi nirlaba.', '', array( 'Laravel', 'InertiaJS', 'ReactJS', 'NextJS', 'Redux' ) ),
-	array( 'Web Career Asuransi Astra', 'Sistem manajemen recruitment pekerja. Inisiasi hingga finishing proyek.', '', array( 'Laravel', 'ReactJS', 'NextJS', 'PostgreSQL' ) ),
-	array( 'Bacabakat', 'Self assessment untuk membaca potensi dan kelemahan pengguna.', 'https://bacabakat.com/page', array( 'Codeigniter 3', 'MySQL' ) ),
-	array( 'Sistem Informasi Pekerjaan', 'Manajemen approval proyek berbasis mobile web app.', 'https://sisteminformasipekerjaan.com/', array( 'Codeigniter 4', 'SCSS', 'MySQL' ) ),
-	array( 'CopyHack', 'Generator copywriting produk by digipreneurindonesia.com.', 'https://copyhack.id/login', array( 'Codeigniter 4' ) ),
-	array( 'PMIS Rendah Karbon Bali', 'Sistem manajemen terpadu untuk inisiatif pembangunan rendah karbon di Bali.', '', array( 'TAP', 'Laravel' ) ),
-);
-$experience = array(
-	array( 'MakruvaDigital', '2025 - Sekarang' ),
-	array( 'Tonjoo', '2023 - 2025' ),
-	array( 'Laporanku', '2021 - 2023' ),
-);
-$skills = array(
-	'Frontend'        => array( 'HTML', 'CSS', 'SASS', 'Bootstrap', 'TailwindCSS', 'Ant Design', 'ShadcnUI', 'JavaScript', 'jQuery', 'ReactJS', 'NextJS', 'React Native', 'VueJS' ),
-	'Backend'         => array( 'NodeJS', 'ExpressJS', 'PHP', 'Codeigniter 3 & 4', 'Laravel', 'Python' ),
-	'Mobile'          => array( 'Kotlin', 'Android Studio', 'React Native' ),
-	'Tools & DevOps'  => array( 'Git', 'GitHub', 'GitLab', 'Docker', 'Docker Compose', 'Supabase', 'Figma', 'Trello', 'Slack', 'VSCode' ),
-);
-$latest   = get_posts( array( 'numberposts' => 6, 'post_status' => 'publish', 'ignore_sticky_posts' => true ) );
-$blog_url = mafadev_portal_url();
-$e = 'esc_html';
 ?>
-<div class="ab">
+<!-- wp:group {"className":"ab","layout":{"type":"default"}} -->
+<div class="wp-block-group ab"><!-- wp:group {"tagName":"section","className":"ab-hero","layout":{"type":"default"}} -->
+<section id="beranda" class="wp-block-group ab-hero"><!-- wp:group {"className":"ab-topbar","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-topbar"><!-- wp:paragraph -->
+<p>Fullstack Software Engineer</p>
+<!-- /wp:paragraph -->
 
-	<!-- HERO -->
-	<section class="ab-hero" id="beranda">
-		<div class="ab-topbar"><span>Fullstack Software Engineer</span><span class="ab-avail">Terbuka untuk proyek <i>✦</i></span></div>
-		<div class="ab-watermark" aria-hidden="true">PORTFOLIO</div>
-		<?php if ( has_post_thumbnail() ) : ?>
-			<div class="ab-photo"><?php the_post_thumbnail( 'large' ); ?></div>
-		<?php endif; ?>
-		<div class="ab-hero-grid">
-			<div class="ab-intro">
-				<p class="ab-hello">Halo, saya</p>
-				<h1 class="ab-name">Nazala<br>Maslikhan<br>Mafa</h1>
-				<p class="ab-role">Fullstack Software Engineer</p>
-				<p class="ab-bio">Saya membangun aplikasi web dan mobile yang rapi, cepat, dan mudah dirawat. Terbiasa berpikir kritis dan memecahkan masalah dari sisi frontend sampai backend.</p>
-				<p class="ab-loc"><i class="ab-dot"></i> Yogyakarta, Indonesia</p>
-			</div>
-			<ul class="ab-stats">
-				<li><b>5+</b><span>Tahun<br>pengalaman</span></li>
-				<li><b>10+</b><span>Proyek<br>dikerjakan</span></li>
-				<li><b>3</b><span>Perusahaan<br>software</span></li>
-			</ul>
-		</div>
-	</section>
+<!-- wp:paragraph {"className":"ab-avail"} -->
+<p class="ab-avail">Terbuka untuk proyek</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
 
-	<!-- PROYEK -->
-	<section class="ab-section" id="proyek">
-		<div class="ab-head"><h2>Proyek Pilihan</h2><span class="ab-line"></span><span class="ab-count"><?php echo count( $projects ); ?> proyek</span></div>
-		<div class="ab-projects">
-			<?php foreach ( $projects as $i => $p ) : ?>
-				<article class="ab-project">
-					<div class="ab-pnum"><?php echo str_pad( $i + 1, 2, '0', STR_PAD_LEFT ); ?></div>
-					<h3><?php echo $e( $p[0] ); ?></h3>
-					<p><?php echo $e( $p[1] ); ?></p>
-					<div class="ab-chips"><?php foreach ( $p[3] as $t ) { echo '<span>' . $e( $t ) . '</span>'; } ?></div>
-					<?php if ( $p[2] ) : ?><a class="ab-link" href="<?php echo esc_url( $p[2] ); ?>" target="_blank" rel="noopener">Lihat proyek <span>&rarr;</span></a><?php endif; ?>
-				</article>
-			<?php endforeach; ?>
-		</div>
-	</section>
+<!-- wp:paragraph {"className":"ab-watermark"} -->
+<p class="ab-watermark">PORTFOLIO</p>
+<!-- /wp:paragraph -->
 
-	<!-- PENGALAMAN, SKILLS, TENTANG -->
-	<section class="ab-cols" id="keahlian">
-		<div class="ab-col">
-			<h2>Pengalaman &amp; Skills</h2>
-			<h4 class="ab-sub">Pengalaman</h4>
-			<ul class="ab-exp">
-				<?php foreach ( $experience as $x ) : ?>
-					<li><div><b><?php echo $e( $x[0] ); ?></b><small>Fullstack Software Engineer</small></div><em><?php echo $e( $x[1] ); ?></em></li>
-				<?php endforeach; ?>
-			</ul>
-			<?php foreach ( $skills as $group => $items ) : ?>
-				<h4 class="ab-sub"><?php echo $e( $group ); ?></h4>
-				<div class="ab-chips ab-chips-lg"><?php foreach ( $items as $s ) { echo '<span>' . $e( $s ) . '</span>'; } ?></div>
-			<?php endforeach; ?>
-		</div>
-		<div class="ab-col ab-quote">
-			<span class="ab-qmark">&ldquo;</span>
-			<p class="ab-qtext">Pengembang FullStack dengan keahlian di berbagai teknologi frontend dan backend modern. Terampil dalam Critical Thinking dan Problem Solving, serta membangun dan merawat aplikasi berkualitas tinggi.</p>
-			<p class="ab-qsign">Nazala Maslikhan Mafa</p>
-			<p class="ab-qfoot">Mari bangun sesuatu yang hebat bersama.</p>
-		</div>
-	</section>
+<!-- wp:post-featured-image {"className":"ab-photo"} /-->
 
-	<!-- ARTIKEL TERBARU -->
-	<?php if ( $latest ) : ?>
-	<section class="ab-section ab-articles-section" id="artikel">
-		<div class="ab-head"><h2>Artikel Terbaru</h2><span class="ab-line"></span><?php if ( $blog_url ) : ?><a class="ab-all" href="<?php echo esc_url( $blog_url ); ?>">Semua artikel <span>&rarr;</span></a><?php endif; ?></div>
-		<div class="ab-articles">
-			<?php foreach ( $latest as $post_item ) :
-				$cats = get_the_category( $post_item->ID );
-				$url  = get_permalink( $post_item );
-				?>
-				<article class="ab-article">
-					<?php if ( has_post_thumbnail( $post_item ) ) : ?>
-						<a class="ab-thumb" href="<?php echo esc_url( $url ); ?>" tabindex="-1" aria-hidden="true"><?php echo get_the_post_thumbnail( $post_item, 'medium_large', array( 'loading' => 'lazy' ) ); ?></a>
-					<?php endif; ?>
-					<div class="ab-meta"><?php if ( $cats ) { echo '<span>' . $e( $cats[0]->name ) . '</span>'; } ?><time datetime="<?php echo esc_attr( get_the_date( 'c', $post_item ) ); ?>"><?php echo $e( get_the_date( 'j M Y', $post_item ) ); ?></time></div>
-					<h3><a href="<?php echo esc_url( $url ); ?>"><?php echo $e( get_the_title( $post_item ) ); ?></a></h3>
-					<p><?php echo $e( wp_trim_words( get_the_excerpt( $post_item ), 22 ) ); ?></p>
-					<a class="ab-link" href="<?php echo esc_url( $url ); ?>">Baca artikel <span>&rarr;</span></a>
-				</article>
-			<?php endforeach; ?>
-		</div>
-	</section>
-	<?php endif; ?>
+<!-- wp:group {"className":"ab-hero-grid","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-hero-grid"><!-- wp:group {"className":"ab-intro","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-intro"><!-- wp:paragraph {"className":"ab-hello"} -->
+<p class="ab-hello">Halo, saya</p>
+<!-- /wp:paragraph -->
 
-	<!-- KONTAK -->
-	<section class="ab-contact" id="kontak">
-		<div>
-			<h2>Mari Bekerja <span class="text-highlight">Bersama</span></h2>
-			<p>Punya proyek menarik? Saya siap membantu mewujudkannya.</p>
-			<div class="ab-cta">
-				<a class="ab-btn ab-btn-primary" href="mailto:thenazala@gmail.com">Kirim Email &rarr;</a>
-				<a class="ab-btn" href="https://www.linkedin.com/in/nazala-maslikhan-mafa/" target="_blank" rel="noopener">LinkedIn</a>
-			</div>
-		</div>
-		<ul class="ab-rows">
-			<li><i>✉</i><a href="mailto:thenazala@gmail.com">thenazala@gmail.com</a></li>
-			<li><i>☎</i><a href="tel:089653466566">089653466566</a></li>
-			<li><i>in</i><a href="https://www.linkedin.com/in/nazala-maslikhan-mafa/" target="_blank" rel="noopener">nazala-maslikhan-mafa</a></li>
-			<li><i>gh</i><a href="https://github.com/nazala-mafa" target="_blank" rel="noopener">nazala-mafa</a></li>
-			<li><i>⌖</i><span>Yogyakarta, Indonesia</span></li>
-		</ul>
-	</section>
-</div>
+<!-- wp:heading {"level":1,"className":"ab-name"} -->
+<h1 class="wp-block-heading ab-name">Nazala<br>Maslikhan<br>Mafa</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"ab-role"} -->
+<p class="ab-role">Fullstack Software Engineer</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"ab-bio"} -->
+<p class="ab-bio">Saya membangun aplikasi web dan mobile yang rapi, cepat, dan mudah dirawat. Terbiasa berpikir kritis dan memecahkan masalah dari sisi frontend sampai backend.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"ab-loc"} -->
+<p class="ab-loc">Yogyakarta, Indonesia</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"ab-stats","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-stats"><!-- wp:group {"className":"ab-stat","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-stat"><!-- wp:paragraph {"className":"ab-num"} -->
+<p class="ab-num">5+</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"ab-lbl"} -->
+<p class="ab-lbl">Tahun<br>pengalaman</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"ab-stat","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-stat"><!-- wp:paragraph {"className":"ab-num"} -->
+<p class="ab-num">10+</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"ab-lbl"} -->
+<p class="ab-lbl">Proyek<br>dikerjakan</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"ab-stat","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-stat"><!-- wp:paragraph {"className":"ab-num"} -->
+<p class="ab-num">3</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"ab-lbl"} -->
+<p class="ab-lbl">Perusahaan<br>software</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","className":"ab-section","layout":{"type":"default"}} -->
+<section id="proyek" class="wp-block-group ab-section"><!-- wp:group {"className":"ab-head","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-head"><!-- wp:heading -->
+<h2 class="wp-block-heading">Proyek Pilihan</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"ab-count"} -->
+<p class="ab-count">10 proyek</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"ab-projects","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-projects"><!-- wp:group {"tagName":"article","className":"ab-project","layout":{"type":"default"}} -->
+<article class="wp-block-group ab-project"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">POS Bengkel Kendaraan</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Sistem Point of Sales dengan sistem pemesanan, absensi, dan laporan custom.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"ab-chips"} -->
+<ul class="wp-block-list ab-chips"><!-- wp:list-item -->
+<li>Laravel</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Inertia</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>React TS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Shadcn</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>MySQL</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Docker</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph {"className":"ab-link"} -->
+<p class="ab-link"><a href="https://pos-bengkel.mafadev.com" target="_blank" rel="noreferrer noopener">Lihat proyek →</a></p>
+<!-- /wp:paragraph --></article>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"article","className":"ab-project","layout":{"type":"default"}} -->
+<article class="wp-block-group ab-project"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Geopark Jogja (Revamp)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Portal informasi Biro Pemprov DIY: showcase bentang alam Daerah Istimewa Yogyakarta.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"ab-chips"} -->
+<ul class="wp-block-list ab-chips"><!-- wp:list-item -->
+<li>Laravel</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>NextJS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Shadcn</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>MySQL</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Docker</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph {"className":"ab-link"} -->
+<p class="ab-link"><a href="https://geoparkjogja.jogjaprov.go.id" target="_blank" rel="noreferrer noopener">Lihat proyek →</a></p>
+<!-- /wp:paragraph --></article>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"article","className":"ab-project","layout":{"type":"default"}} -->
+<article class="wp-block-group ab-project"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Amanah: HR Internal</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Aplikasi Human Resource internal perusahaan.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"ab-chips"} -->
+<ul class="wp-block-list ab-chips"><!-- wp:list-item -->
+<li>Laravel</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>VueJS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Bootstrap</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Docker</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></article>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"article","className":"ab-project","layout":{"type":"default"}} -->
+<article class="wp-block-group ab-project"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">TAP: Tonjoo Admin Panel</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>CMS / boilerplate yang menjadi fondasi berbagai proyek di Tonjoo.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"ab-chips"} -->
+<ul class="wp-block-list ab-chips"><!-- wp:list-item -->
+<li>Laravel</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>ReactJS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Inertia</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Shadcn</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Docker</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></article>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"article","className":"ab-project","layout":{"type":"default"}} -->
+<article class="wp-block-group ab-project"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Voila by Dompet Dhuafa</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Sistem manajemen event dan edukasi nirlaba.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"ab-chips"} -->
+<ul class="wp-block-list ab-chips"><!-- wp:list-item -->
+<li>Laravel</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>InertiaJS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>ReactJS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>NextJS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Redux</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></article>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"article","className":"ab-project","layout":{"type":"default"}} -->
+<article class="wp-block-group ab-project"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Web Career Asuransi Astra</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Sistem manajemen recruitment pekerja. Inisiasi hingga finishing proyek.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"ab-chips"} -->
+<ul class="wp-block-list ab-chips"><!-- wp:list-item -->
+<li>Laravel</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>ReactJS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>NextJS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>PostgreSQL</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></article>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"article","className":"ab-project","layout":{"type":"default"}} -->
+<article class="wp-block-group ab-project"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Bacabakat</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Self assessment untuk membaca potensi dan kelemahan pengguna.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"ab-chips"} -->
+<ul class="wp-block-list ab-chips"><!-- wp:list-item -->
+<li>Codeigniter 3</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>MySQL</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph {"className":"ab-link"} -->
+<p class="ab-link"><a href="https://bacabakat.com/page" target="_blank" rel="noreferrer noopener">Lihat proyek →</a></p>
+<!-- /wp:paragraph --></article>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"article","className":"ab-project","layout":{"type":"default"}} -->
+<article class="wp-block-group ab-project"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Sistem Informasi Pekerjaan</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Manajemen approval proyek berbasis mobile web app.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"ab-chips"} -->
+<ul class="wp-block-list ab-chips"><!-- wp:list-item -->
+<li>Codeigniter 4</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>SCSS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>MySQL</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph {"className":"ab-link"} -->
+<p class="ab-link"><a href="https://sisteminformasipekerjaan.com/" target="_blank" rel="noreferrer noopener">Lihat proyek →</a></p>
+<!-- /wp:paragraph --></article>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"article","className":"ab-project","layout":{"type":"default"}} -->
+<article class="wp-block-group ab-project"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">CopyHack</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Generator copywriting produk by digipreneurindonesia.com.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"ab-chips"} -->
+<ul class="wp-block-list ab-chips"><!-- wp:list-item -->
+<li>Codeigniter 4</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph {"className":"ab-link"} -->
+<p class="ab-link"><a href="https://copyhack.id/login" target="_blank" rel="noreferrer noopener">Lihat proyek →</a></p>
+<!-- /wp:paragraph --></article>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"article","className":"ab-project","layout":{"type":"default"}} -->
+<article class="wp-block-group ab-project"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">PMIS Rendah Karbon Bali</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Sistem manajemen terpadu untuk inisiatif pembangunan rendah karbon di Bali.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"ab-chips"} -->
+<ul class="wp-block-list ab-chips"><!-- wp:list-item -->
+<li>TAP</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Laravel</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></article>
+<!-- /wp:group --></div>
+<!-- /wp:group --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","className":"ab-cols","layout":{"type":"default"}} -->
+<section id="keahlian" class="wp-block-group ab-cols"><!-- wp:group {"className":"ab-col","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-col"><!-- wp:heading -->
+<h2 class="wp-block-heading">Pengalaman &amp; Skills</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":4,"className":"ab-sub"} -->
+<h4 class="wp-block-heading ab-sub">Pengalaman</h4>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"ab-exp","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-exp"><!-- wp:group {"className":"ab-exp-item","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-exp-item"><!-- wp:group {"className":"ab-exp-who","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-exp-who"><!-- wp:paragraph {"className":"ab-company"} -->
+<p class="ab-company"><strong>MakruvaDigital</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"ab-position"} -->
+<p class="ab-position">Fullstack Software Engineer</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"ab-period"} -->
+<p class="ab-period">2025 - Sekarang</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"ab-exp-item","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-exp-item"><!-- wp:group {"className":"ab-exp-who","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-exp-who"><!-- wp:paragraph {"className":"ab-company"} -->
+<p class="ab-company"><strong>Tonjoo</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"ab-position"} -->
+<p class="ab-position">Fullstack Software Engineer</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"ab-period"} -->
+<p class="ab-period">2023 - 2025</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"ab-exp-item","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-exp-item"><!-- wp:group {"className":"ab-exp-who","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-exp-who"><!-- wp:paragraph {"className":"ab-company"} -->
+<p class="ab-company"><strong>Laporanku</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"ab-position"} -->
+<p class="ab-position">Fullstack Software Engineer</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"ab-period"} -->
+<p class="ab-period">2021 - 2023</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"level":4,"className":"ab-sub"} -->
+<h4 class="wp-block-heading ab-sub">Frontend</h4>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"ab-chips ab-chips-lg"} -->
+<ul class="wp-block-list ab-chips ab-chips-lg"><!-- wp:list-item -->
+<li>HTML</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>CSS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>SASS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Bootstrap</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>TailwindCSS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Ant Design</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>ShadcnUI</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>JavaScript</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>jQuery</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>ReactJS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>NextJS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>React Native</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>VueJS</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":4,"className":"ab-sub"} -->
+<h4 class="wp-block-heading ab-sub">Backend</h4>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"ab-chips ab-chips-lg"} -->
+<ul class="wp-block-list ab-chips ab-chips-lg"><!-- wp:list-item -->
+<li>NodeJS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>ExpressJS</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>PHP</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Codeigniter 3 &amp; 4</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Laravel</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Python</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":4,"className":"ab-sub"} -->
+<h4 class="wp-block-heading ab-sub">Mobile</h4>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"ab-chips ab-chips-lg"} -->
+<ul class="wp-block-list ab-chips ab-chips-lg"><!-- wp:list-item -->
+<li>Kotlin</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Android Studio</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>React Native</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":4,"className":"ab-sub"} -->
+<h4 class="wp-block-heading ab-sub">Tools &amp; DevOps</h4>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"ab-chips ab-chips-lg"} -->
+<ul class="wp-block-list ab-chips ab-chips-lg"><!-- wp:list-item -->
+<li>Git</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>GitHub</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>GitLab</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Docker</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Docker Compose</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Supabase</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Figma</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Trello</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Slack</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>VSCode</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"ab-col ab-quote","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-col ab-quote"><!-- wp:paragraph {"className":"ab-qmark"} -->
+<p class="ab-qmark">“</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"ab-qtext"} -->
+<p class="ab-qtext">Pengembang FullStack dengan keahlian di berbagai teknologi frontend dan backend modern. Terampil dalam Critical Thinking dan Problem Solving, serta membangun dan merawat aplikasi berkualitas tinggi.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"ab-qsign"} -->
+<p class="ab-qsign">Nazala Maslikhan Mafa</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"ab-qfoot"} -->
+<p class="ab-qfoot">Mari bangun sesuatu yang hebat bersama.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","className":"ab-section ab-articles-section","layout":{"type":"default"}} -->
+<section id="artikel" class="wp-block-group ab-section ab-articles-section"><!-- wp:group {"className":"ab-head","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-head"><!-- wp:heading -->
+<h2 class="wp-block-heading">Artikel Terbaru</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"ab-all"} -->
+<p class="ab-all"><a href="/berita/">Semua artikel →</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"query":{"perPage":6,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","sticky":"ignore","inherit":false},"className":"ab-latest"} -->
+<div class="wp-block-query ab-latest"><!-- wp:post-template {"className":"ab-articles"} -->
+<!-- wp:post-featured-image {"isLink":true,"sizeSlug":"medium_large","className":"ab-thumb"} /-->
+
+<!-- wp:group {"className":"ab-meta","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-meta"><!-- wp:post-terms {"term":"category"} /-->
+
+<!-- wp:post-date {"format":"j M Y"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:post-title {"level":3,"isLink":true} /-->
+
+<!-- wp:post-excerpt {"moreText":"Baca artikel →","excerptLength":22} /-->
+<!-- /wp:post-template --></div>
+<!-- /wp:query --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","className":"ab-contact","layout":{"type":"default"}} -->
+<section id="kontak" class="wp-block-group ab-contact"><!-- wp:group {"className":"ab-contact-intro","layout":{"type":"default"}} -->
+<div class="wp-block-group ab-contact-intro"><!-- wp:heading -->
+<h2 class="wp-block-heading">Mari Bekerja <span class="text-highlight">Bersama</span></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Punya proyek menarik? Saya siap membantu mewujudkannya.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"className":"ab-cta"} -->
+<div class="wp-block-buttons ab-cta"><!-- wp:button {"className":"ab-btn-primary"} -->
+<div class="wp-block-button ab-btn-primary"><a class="wp-block-button__link wp-element-button" href="mailto:thenazala@gmail.com">Kirim Email →</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"ab-btn"} -->
+<div class="wp-block-button ab-btn"><a class="wp-block-button__link wp-element-button" href="https://www.linkedin.com/in/nazala-maslikhan-mafa/" target="_blank" rel="noreferrer noopener">LinkedIn</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group -->
+
+<!-- wp:list {"className":"ab-rows"} -->
+<ul class="wp-block-list ab-rows"><!-- wp:list-item -->
+<li><a href="mailto:thenazala@gmail.com">thenazala@gmail.com</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="tel:089653466566">089653466566</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.linkedin.com/in/nazala-maslikhan-mafa/" target="_blank" rel="noreferrer noopener">nazala-maslikhan-mafa</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://github.com/nazala-mafa" target="_blank" rel="noreferrer noopener">nazala-mafa</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Yogyakarta, Indonesia</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></section>
+<!-- /wp:group --></div>
+<!-- /wp:group -->

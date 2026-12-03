@@ -32,7 +32,7 @@ Template berikut berupa *page template*. Pilih lewat dropdown **Template** di ed
 | Portfolio (About Me) | Halaman portofolio / landing page |
 | Portal Berita | Halaman portal berita |
 
-Header, footer, dan template dapat diubah dari **Appearance > Editor**. Perubahan itu tersimpan di database dan menimpa file tema. Data di dalam pola PHP (daftar proyek, bagian portal) diubah lewat file.
+Header, footer, dan template dapat diubah dari **Appearance > Editor**. Perubahan itu tersimpan di database dan menimpa file tema. Bagian portal berita diubah lewat file.
 
 ## Portal Berita: pengaturan tag
 
@@ -48,7 +48,7 @@ Tag lain pada artikel otomatis menjadi pil filter topik: `/berita/?topik=slug-ta
 
 ## Mengubah data Portfolio
 
-Daftar proyek, pengalaman, skills, dan kontak ada di array pada bagian atas `patterns/about-me.php`.
+Isi portfolio disimpan di halaman itu sendiri dan diubah langsung di editor blok. Untuk halaman baru: pilih template **Portfolio (About Me)**, lalu sisipkan pola **Portfolio: Halaman Lengkap** (kategori Mafadev Portfolio). Tiap section juga tersedia sebagai pola terpisah. Menambah proyek cukup dengan menduplikasi satu kartu; nomornya otomatis, jumlah proyek di judul section diketik manual.
 
 ## Struktur
 
@@ -60,7 +60,7 @@ mafadev-noir/
 ├── inc/portal.php         # konfigurasi dan data portal berita
 ├── parts/header.html      # navbar
 ├── templates/             # portfolio.html, portal-berita.html
-├── patterns/              # about-me.php, portal-berita.php
+├── patterns/              # about-*.php, portal-berita.php
 ├── assets/                # about.css/js, portal.css/js
 └── docs/                  # design system dan pratinjau
 ```
